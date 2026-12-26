@@ -5,9 +5,13 @@ Windows event loop. Endpoints that use the database must be plain ``def`` functi
 FastAPI runs in a thread pool.
 """
 
+from collections.abc import Iterator
+from typing import Annotated
+
+from fastapi import Depends, Request
 from sqlalchemy import Engine, MetaData, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Session
 
 from workforce_api.settings import Settings
 
@@ -44,3 +48,12 @@ def is_reachable(engine: Engine) -> bool:
     except SQLAlchemyError:
         return False
     return True
+
+
+def _get_session(request: Request) -> Iterator[Session]:
+    """One session per request. Uncommitted work is rolled back when it closes."""
+    with Session(request.app.state.engine) as session:
+        yield session
+
+
+SessionDep = Annotated[Session, Depends(_get_session)]

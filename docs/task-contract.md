@@ -2,6 +2,28 @@
 
 Status: draft v0, to be finalized after the coding-engine spike. Implementation will use Pydantic models; the frontend types will be generated from the OpenAPI schema.
 
+## Repository
+
+Implemented by REPO-001 at `/api/v1/repositories` (register, list, read, and change the configuration). Registration checks the format only; it does not contact the Git host.
+
+```json
+{
+  "id": "repo_01",
+  "name": "app",
+  "provider": "github",
+  "url": "https://github.com/example/app",
+  "default_branch": "main",
+  "access": {"method": "token", "credential_name": "GIT_CREDENTIAL_GITHUB"},
+  "created_at": "2026-12-25T21:00:00Z",
+  "updated_at": "2026-12-25T21:00:00Z"
+}
+```
+
+- `url` is HTTPS or SSH, without credentials. It cannot change after registration, and the same repository cannot be registered twice, whichever transport is used.
+- `provider` is `github` or `other`.
+- `default_branch` is `null` until it is set or, later, read from the remote.
+- `access.method` is `anonymous` or `token` for HTTPS, and `ssh_agent` for SSH. `credential_name` names a variable that only the worker reads; see [configuration.md](configuration.md). Neither the API nor the database ever holds the token.
+
 ## Request
 
 Sent by the client. Only `repository_id` and `objective` are required.

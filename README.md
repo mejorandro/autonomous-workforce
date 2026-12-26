@@ -19,7 +19,8 @@ uv run ruff format --check .     # formatting
 - `GET /health` is a liveness check only; it does not check any dependency.
 - `GET /ready` returns 200 when the database accepts queries and 503 when it does not.
 - `/docs` and `/openapi.json` describe the API.
-- Feature endpoints belong under `/api/v1`. There are none yet.
+- Feature endpoints are under `/api/v1`. The first one is `/api/v1/repositories`, which registers repositories and their Git configuration.
+- The API has no authentication. Keep it on `127.0.0.1`.
 
 Settings are environment variables with the `WORKFORCE_API_` prefix. To set them locally, copy the example file and edit it:
 
@@ -27,7 +28,7 @@ Settings are environment variables with the `WORKFORCE_API_` prefix. To set them
 Copy-Item .env.example .env
 ```
 
-The API starts without a database, but `/ready` reports 503 until one is configured.
+Replace the example password, or remove the database line to run without one. In that case `/ready` reports 503. All variables and the rules for secrets are in [docs/configuration.md](docs/configuration.md).
 
 ### Database
 
@@ -48,7 +49,7 @@ uv run alembic revision --autogenerate -m "describe change" # create one from th
 uv run alembic downgrade -1                                 # revert the last one
 ```
 
-There are no tables yet; the schema is defined in DEV-007. Migrations are applied by hand, never when the API starts.
+The only table so far is `repositories`; the rest of the schema is defined in DEV-007. Migrations are applied by hand, never when the API starts.
 
 Database tests start a temporary PostgreSQL server from the installed programs and never use your database. They are skipped if PostgreSQL is not installed.
 

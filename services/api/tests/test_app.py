@@ -15,7 +15,12 @@ def test_openapi_describes_the_api(client):
     assert response.status_code == 200
     schema = response.json()
     assert schema["info"]["title"] == "Autonomous Workforce API"
-    assert set(schema["paths"]) == {"/health", "/ready"}
+    assert set(schema["paths"]) == {
+        "/health",
+        "/ready",
+        "/api/v1/repositories",
+        "/api/v1/repositories/{repository_id}",
+    }
 
 
 def test_docs_page_is_available(client):

@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from alembic.config import Config
 from fastapi.testclient import TestClient
 
 from workforce_api.app import create_app
@@ -78,3 +79,9 @@ def database_url(tmp_path_factory):
     finally:
         if (data / "postmaster.pid").exists():
             run("pg_ctl", "stop", "-D", str(data), "-m", "immediate", "-w")
+
+
+@pytest.fixture
+def alembic_config(database_url, monkeypatch):
+    monkeypatch.setenv("WORKFORCE_API_DATABASE_URL", database_url)
+    return Config(Path(__file__).parents[1] / "alembic.ini")

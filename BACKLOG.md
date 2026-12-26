@@ -21,14 +21,14 @@
 - [x] **INF-003 Initialize Next.js Frontend** — Create the web workspace using Next.js, TypeScript, and the selected UI system.
 - [x] **INF-004 Configure PostgreSQL** — Set up database connectivity, migrations, and the persistence layer.
 - [ ] **INF-005 Configure Docker Compose** — Define the local services and their networking, volumes, and startup configuration.
-- [ ] **INF-006 Configure Environment Variables** — Centralize configuration and securely manage credentials and API keys.
+- [x] **INF-006 Configure Environment Variables** — Centralize configuration and securely manage credentials and API keys.
 - [ ] **INF-007 Implement Application Logging** — Add structured logs, correlation IDs, and consistent error reporting.
 - [ ] **INF-008 Configure Development Documentation** — Document prerequisites, setup, commands, conventions, and contribution workflow.
 
 ## EPIC 03 — Repository Intelligence
 **Description:** Register repositories and build enough codebase context for the agent to understand how each project is structured and built.
 
-- [ ] **REPO-001 Implement Repository Registration** — Allow users to register a repository URL, provider, default branch, and access configuration.
+- [x] **REPO-001 Implement Repository Registration** — Allow users to register a repository URL, provider, default branch, and access configuration.
 - [ ] **REPO-002 Implement Repository Cloning** — Clone an authorized repository into a dedicated workspace.
 - [ ] **REPO-003 Detect Project Technologies** — Identify languages, frameworks, package managers, and build tools.
 - [ ] **REPO-004 Analyze Repository Structure** — Map applications, modules, components, services, and important directories.

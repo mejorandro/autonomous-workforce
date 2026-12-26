@@ -7,6 +7,7 @@ from importlib.metadata import version
 from fastapi import FastAPI
 
 from workforce_api.database import build_engine
+from workforce_api.errors import add_error_handlers
 from workforce_api.routes import health, v1
 from workforce_api.settings import Settings
 
@@ -26,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.engine = build_engine(settings)
+    add_error_handlers(app)
     app.include_router(health.router)
     app.include_router(v1.router)
     return app

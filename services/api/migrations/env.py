@@ -4,13 +4,14 @@ from logging.config import fileConfig
 
 from alembic import context
 
+from workforce_api import repositories  # noqa: F401  Registers its table.
 from workforce_api.database import Base, build_engine
 from workforce_api.settings import Settings
 
 if context.config.config_file_name is not None:
     fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
-# Import model modules here once they exist, so autogenerate can see their tables.
+# Import every model module above, so autogenerate can see its tables.
 target_metadata = Base.metadata
 
 

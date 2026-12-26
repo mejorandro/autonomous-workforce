@@ -2,4 +2,7 @@
 
 from fastapi import APIRouter
 
+from workforce_api.routes import repositories
+
 router = APIRouter(prefix="/api/v1")
+router.include_router(repositories.router)
