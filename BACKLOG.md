@@ -29,7 +29,7 @@
 **Description:** Register repositories and build enough codebase context for the agent to understand how each project is structured and built.
 
 - [x] **REPO-001 Implement Repository Registration** — Allow users to register a repository URL, provider, default branch, and access configuration.
-- [ ] **REPO-002 Implement Repository Cloning** — Clone an authorized repository into a dedicated workspace.
+- [x] **REPO-002 Implement Repository Cloning** — Clone an authorized repository into a dedicated workspace.
 - [ ] **REPO-003 Detect Project Technologies** — Identify languages, frameworks, package managers, and build tools.
 - [ ] **REPO-004 Analyze Repository Structure** — Map applications, modules, components, services, and important directories.
 - [ ] **REPO-005 Analyze Dependencies** — Read dependency manifests and summarize key libraries and versions.

@@ -52,7 +52,7 @@ UI --> API <--> PostgreSQL <--> Worker --> Git provider (clone, push, PR)
 
 Dependency installation runs repository-controlled scripts, so it happens in the check container, which has no credentials.
 
-**Git runs in the worker.** `.git` is mounted read-only in containers. Repository hooks are disabled (`core.hooksPath` points to an empty directory), because a hook would otherwise run as trusted code. Credentials are supplied per operation and never written to `.git/config`.
+**Git runs in the worker.** `.git` is mounted read-only in containers. Repository hooks are disabled (`core.hooksPath` points to an empty directory), because a hook would otherwise run as trusted code. Credentials are supplied per operation and never written to `.git/config`. Cloning (REPO-002) also ignores the machine's Git configuration, checks links out as plain files, and skips submodules and Git LFS content.
 
 **Worker access to Docker is equivalent to root on its host.** This is acceptable for local, single-user use. Revisit it before hosting.
 

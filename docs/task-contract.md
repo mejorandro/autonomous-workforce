@@ -21,7 +21,7 @@ Implemented by REPO-001 at `/api/v1/repositories` (register, list, read, and cha
 
 - `url` is HTTPS or SSH, without credentials. It cannot change after registration, and the same repository cannot be registered twice, whichever transport is used.
 - `provider` is `github` or `other`.
-- `default_branch` is `null` until it is set or, later, read from the remote.
+- `default_branch` is `null` until it is set or the first clone reads it from the remote.
 - `access.method` is `anonymous` or `token` for HTTPS, and `ssh_agent` for SSH. `credential_name` names a variable that only the worker reads; see [configuration.md](configuration.md). Neither the API nor the database ever holds the token.
 
 ## Request

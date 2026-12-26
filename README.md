@@ -53,6 +53,26 @@ The only table so far is `repositories`; the rest of the schema is defined in DE
 
 Database tests start a temporary PostgreSQL server from the installed programs and never use your database. They are skipped if PostgreSQL is not installed.
 
+### Cloning a repository
+
+The worker clones a registered repository into a new directory of its own. There is no task queue yet, so start it by hand from `services/api`:
+
+```powershell
+uv run python -m workforce_worker clone <repository_id>
+```
+
+It prints the workspace path, branch and commit. If no default branch was registered, it saves the one the remote uses. Workspaces go to `.autonomous-workforce\workspaces` in your home directory and are not deleted automatically.
+
+For a private repository registered with the `token` method, set the token for the current PowerShell session. This asks for it without showing it or saving it to the command history:
+
+```powershell
+$env:GIT_CREDENTIAL_GITHUB = [System.Net.NetworkCredential]::new("", (Read-Host -AsSecureString "Token")).Password
+```
+
+- SSH repositories use your SSH keys. They must work without a passphrase prompt, and the host must already be in `known_hosts`.
+- Submodules and Git LFS files are not downloaded.
+- A separate directory is not a sandbox. Do not run code from a workspace until container isolation (SEC-001) exists.
+
 ## Developer workspace
 
 The Next.js and TypeScript web app lives in `apps/workspace`. It needs Node.js 22.18 or later.

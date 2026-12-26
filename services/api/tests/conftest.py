@@ -16,7 +16,7 @@ from workforce_api.settings import Settings
 def clean_environment(monkeypatch, tmp_path):
     """Keep the developer's variables and .env file out of the tests."""
     for name in list(os.environ):
-        if name.upper().startswith(("WORKFORCE_API_", "PG")):
+        if name.upper().startswith(("WORKFORCE_API_", "WORKFORCE_WORKER_", "GIT_", "PG")):
             monkeypatch.delenv(name)
     monkeypatch.chdir(tmp_path)
 

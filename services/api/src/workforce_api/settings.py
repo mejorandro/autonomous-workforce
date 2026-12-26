@@ -51,7 +51,7 @@ class Settings(BaseSettings):
         return make_url(self.database_url.get_secret_value()).set(drivername=DRIVER)
 
 
-def describe_errors(error: ValidationError) -> str:
+def describe_errors(error: ValidationError, prefix: str | None = None) -> str:
     """Explain configuration errors by variable name, without showing any value."""
     lines = []
     for item in error.errors(include_input=False, include_context=False, include_url=False):
@@ -60,5 +60,5 @@ def describe_errors(error: ValidationError) -> str:
             lines.append(f"{name}: unknown variable in .env")
             continue
         message = item["msg"].removeprefix("Value error, ")
-        lines.append(f"{ENV_PREFIX}{name}: {message}" if name else message)
+        lines.append(f"{prefix or ENV_PREFIX}{name}: {message}" if name else message)
     return "\n".join(lines)
