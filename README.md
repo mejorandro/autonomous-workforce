@@ -25,3 +25,26 @@ Settings are environment variables with the `WORKFORCE_API_` prefix. The default
 ```powershell
 Copy-Item .env.example .env
 ```
+
+## Developer workspace
+
+The Next.js and TypeScript web app lives in `apps/workspace`. It needs Node.js 22.18 or later.
+
+Run these PowerShell commands from `apps/workspace`:
+
+```powershell
+npm install          # install dependencies
+npm run dev          # start on http://localhost:3000 (Ctrl+C stops it)
+npm test             # unit tests
+npm run lint         # lint
+npm run typecheck    # types
+npm run build        # production build
+```
+
+The page shows whether the backend is reachable and explains the route a task will follow. Tasks cannot be submitted yet.
+
+The app expects the backend at `http://127.0.0.1:8000`. To use another address, copy the example file and edit it:
+
+```powershell
+Copy-Item .env.example .env.local
+```

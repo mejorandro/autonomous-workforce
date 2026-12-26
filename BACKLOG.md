@@ -18,7 +18,7 @@
 
 - [ ] **INF-001 Initialize Monorepo** — Create the repository structure for applications, services, agents, shared packages, and infrastructure.
 - [x] **INF-002 Initialize FastAPI Backend** — Set up the API application, routing, request validation, and OpenAPI documentation.
-- [ ] **INF-003 Initialize Next.js Frontend** — Create the web workspace using Next.js, TypeScript, and the selected UI system.
+- [x] **INF-003 Initialize Next.js Frontend** — Create the web workspace using Next.js, TypeScript, and the selected UI system.
 - [ ] **INF-004 Configure PostgreSQL** — Set up database connectivity, migrations, and the persistence layer.
 - [ ] **INF-005 Configure Docker Compose** — Define the local services and their networking, volumes, and startup configuration.
 - [ ] **INF-006 Configure Environment Variables** — Centralize configuration and securely manage credentials and API keys.
