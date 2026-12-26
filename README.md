@@ -17,14 +17,40 @@ uv run ruff format --check .     # formatting
 ```
 
 - `GET /health` is a liveness check only; it does not check any dependency.
+- `GET /ready` returns 200 when the database accepts queries and 503 when it does not.
 - `/docs` and `/openapi.json` describe the API.
 - Feature endpoints belong under `/api/v1`. There are none yet.
 
-Settings are environment variables with the `WORKFORCE_API_` prefix. The defaults work without configuration. To change them locally, copy the example file and edit it:
+Settings are environment variables with the `WORKFORCE_API_` prefix. To set them locally, copy the example file and edit it:
 
 ```powershell
 Copy-Item .env.example .env
 ```
+
+The API starts without a database, but `/ready` reports 503 until one is configured.
+
+### Database
+
+The backend uses PostgreSQL (tested with 17). Data is kept in the PostgreSQL server's own data directory, so it survives restarts of the API and the server.
+
+Create a role and a database once. The first command asks for the new role's password twice, then for the `postgres` password. Adjust the version in the path if needed:
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\createuser.exe" -h 127.0.0.1 -U postgres --pwprompt workforce
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -h 127.0.0.1 -U postgres --owner workforce workforce
+```
+
+Put the password in `WORKFORCE_API_DATABASE_URL` in `services/api/.env`, then manage the schema from `services/api`:
+
+```powershell
+uv run alembic upgrade head                                 # apply migrations
+uv run alembic revision --autogenerate -m "describe change" # create one from the models
+uv run alembic downgrade -1                                 # revert the last one
+```
+
+There are no tables yet; the schema is defined in DEV-007. Migrations are applied by hand, never when the API starts.
+
+Database tests start a temporary PostgreSQL server from the installed programs and never use your database. They are skipped if PostgreSQL is not installed.
 
 ## Developer workspace
 
